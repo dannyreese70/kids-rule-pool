@@ -11,7 +11,13 @@ A free, family-friendly, open-source 8-ball pool game **by [DANNYREESE70](https:
 - **Play vs Computer:** Three difficulty levels — **Easy**, **Medium**, and **Hard**.
 - **Trick Shot Mode:** Five preset challenges — Bank Shot, Kick Shot, Combo Shot, Jump Shot, and Massé Curve.
 - **Realistic 8-Ball Physics:** Sub-stepped collisions, cushion bounce, follow/draw/side spin (english), full aim guide with ghost ball and deflection lines, 30-second shot timer, call-the-pocket on the 8-ball, fouls, and ball-in-hand.
-- **Installable PWA & Offline Play:** Works offline after the first load with synthesized WebAudio sound effects and a mute toggle.
+- **Installable PWA & Offline Play:** Works offline after the first load with recorded CC0 pool sounds, a volume slider, and a mute toggle. Sound credits are in CREDITS.md.
+
+## Shop and online play
+
+The game is free to play. The Shop sells cosmetic cues, tables, ball sets, avatars, and frames with earned Chalk Coins or Gems. Paid offers use Square checkout links and show "Coming soon" until those links are added. Purchases ask a parent first. Redeem codes unlock purchases.
+
+Online play includes Play a Friend with a room code or link, Quick Match, and coin tables that use only earned Chalk Coins.
 
 ## How to Play
 

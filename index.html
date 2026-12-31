@@ -34,6 +34,17 @@
       <h1 class="game-logo">Kids Rule Pool</h1>
       <p class="byline">by Grandpa</p>
 
+      <button id="profile-chip" class="profile-chip" type="button" data-open="profile-modal">Lv 1</button>
+
+      <div class="mode-section">
+        <div class="section-label">Play Online</div>
+        <div class="btn-row-3">
+          <button id="btn-friend-match" class="btn btn-secondary" type="button">Play a Friend</button>
+          <button id="btn-quick-match" class="btn btn-secondary" type="button">Quick Match</button>
+          <button id="btn-coin-tables" class="btn btn-secondary" type="button">Coin Tables</button>
+        </div>
+      </div>
+
       <div class="mode-section">
         <div class="section-label">2 Players (Same Device)</div>
         <div class="name-row">
@@ -55,6 +66,13 @@
 
       <div class="mode-section">
         <button id="btn-play-tricks" class="btn btn-accent" type="button">Trick Shot Challenges</button>
+        <button id="btn-shop-title" class="btn btn-shop" type="button">Shop <span class="coin-pill">🪙 <span class="coin-count">0</span></span> <span class="coin-pill gem-pill">💎 <span class="gem-count">0</span></span></button>
+        <div class="btn-row-4">
+          <button class="btn btn-ghost" type="button" data-open="spin-modal">Daily Spin</button>
+          <button class="btn btn-ghost" type="button" data-open="pass-modal">Pool Pass</button>
+          <button class="btn btn-ghost" type="button" data-open="collection-modal">Collection</button>
+          <button class="btn btn-ghost" type="button" data-open="board-modal">Leaderboard</button>
+        </div>
       </div>
 
       <div class="utility-row">
@@ -62,7 +80,7 @@
         <button id="btn-share-title" class="btn btn-ghost" type="button">Share</button>
         <a class="btn btn-ghost" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
       </div>
-      <p class="oss-note">
+      <p class="oss-note"><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Purchase &amp; Refund Terms</a> &middot; 
         Free &amp; Open Source (MIT) &middot;
         <a href="https://github.com/dannyreese70/kids-rule-pool" target="_blank" rel="noopener">GitHub Repo</a> &middot;
         <a href="https://dannyreese70.com" target="_blank" rel="noopener">by DANNYREESE70</a>
@@ -76,6 +94,7 @@
         <button id="btn-menu" class="icon-btn" type="button" title="Menu" aria-label="Menu">☰</button>
         <div id="hud-title" class="hud-title" role="button" tabindex="0">Kids Rule Pool</div>
         <div id="hud-cube" class="hud-cube" aria-hidden="true"></div>
+        <button id="btn-emote" class="icon-btn hidden" type="button" title="Emotes" aria-label="Emotes">💬</button>
       </div>
 
       <div id="hud-players" class="hud-players">
@@ -115,7 +134,9 @@
       </div>
 
       <div class="hud-right">
+        <button id="btn-shop-hud" class="icon-btn" type="button" title="Shop" aria-label="Shop">🛒</button>
         <button id="btn-mute" class="icon-btn" type="button" title="Sound" aria-label="Mute sound">🔊</button>
+        <label class="vol-wrap" title="Volume"><span class="sr-only">Volume</span><input id="vol-slider" type="range" min="0" max="100" value="85" aria-label="Volume" /></label>
         <button id="btn-restart" class="icon-btn" type="button" title="Restart" aria-label="Restart">↻</button>
         <button id="btn-share-hud" class="icon-btn" type="button" title="Share" aria-label="Share">↗</button>
         <button id="btn-install-hud" class="icon-btn" type="button" title="Install App" aria-label="Install App">⬇</button>
@@ -205,6 +226,135 @@
         <a class="btn btn-secondary" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
         <button id="install-close" class="btn btn-primary" type="button">Got It</button>
       </div>
+    </div>
+  </div>
+
+  <div id="ad-slot" class="ad-slot hidden" aria-label="Advertisement"><span>Ad</span></div>
+
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="modal-card shop-card-wrap" role="dialog" aria-label="Shop">
+      <div class="shop-head">
+        <h2>Shop</h2>
+        <span class="coin-pill">🪙 <span class="coin-count">0</span></span>
+        <span class="coin-pill gem-pill">💎 <span class="gem-count">0</span></span>
+        <button id="shop-close" class="icon-btn" type="button" aria-label="Close shop">✕</button>
+      </div>
+      <p class="shop-note">Cosmetics only — nothing in the shop changes how the game plays. Everything is free to play.</p>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="cue" type="button">Cues</button>
+        <button class="shop-tab" data-tab="table" type="button">Tables</button>
+        <button class="shop-tab" data-tab="balls" type="button">Balls</button>
+        <button class="shop-tab" data-tab="avatar" type="button">Avatars</button>
+        <button class="shop-tab" data-tab="frame" type="button">Frames</button>
+        <button class="shop-tab" data-tab="coins" type="button">Coins &amp; Gems</button>
+        <button class="shop-tab" data-tab="redeem" type="button">Redeem</button>
+      </div>
+      <div id="shop-body" class="shop-body"></div>
+    </div>
+  </div>
+
+  <div id="gate-modal" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-label="Ask a parent">
+      <h2>Ask a parent before buying</h2>
+      <p>Purchases cost real money. Please hand the device to a parent or grown-up.</p>
+      <p id="gate-question" class="gate-question"></p>
+      <input id="gate-input" class="gate-input" type="text" inputmode="numeric" autocomplete="off" aria-label="Parent answer" />
+      <p id="gate-msg" class="redeem-msg bad"></p>
+      <div class="modal-actions">
+        <button id="gate-ok" class="btn btn-primary" type="button">Continue to checkout</button>
+        <button id="gate-cancel" class="btn btn-ghost" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="online-modal" class="modal-backdrop hidden">
+    <div class="modal-card online-card" role="dialog" aria-label="Online play">
+      <h2 id="online-title">Play a Friend</h2>
+      <div id="online-friend" class="online-pane">
+        <p class="earn-note">Play with a friend on another phone. Make a room and share the code or link.</p>
+        <button id="btn-create-room" class="btn btn-primary" type="button">Create Room</button>
+        <div class="name-row" style="margin-top:10px">
+          <input id="room-input" class="name-input" type="text" maxlength="5" placeholder="ROOM CODE" aria-label="Room code" autocapitalize="characters" />
+          <button id="btn-join-room" class="btn btn-secondary" type="button">Join</button>
+        </div>
+      </div>
+      <div id="online-quick" class="online-pane hidden">
+        <p class="earn-note">Get matched with another player online.</p>
+        <button id="btn-quick-start" class="btn btn-primary" type="button">Find a Match</button>
+      </div>
+      <div id="online-stake" class="online-pane hidden">
+        <p class="earn-note">Coin tables use only earned Chalk Coins. Both players put in the entry, and the winner takes the pot. Gems can't be used here.</p>
+        <div class="btn-row-3">
+          <button class="btn btn-secondary stake-btn" data-stake="25" type="button">🪙 25</button>
+          <button class="btn btn-secondary stake-btn" data-stake="50" type="button">🪙 50</button>
+          <button class="btn btn-secondary stake-btn" data-stake="100" type="button">🪙 100</button>
+        </div>
+      </div>
+      <div id="online-wait" class="online-pane hidden">
+        <p id="online-status" class="online-status">Connecting…</p>
+        <div id="room-code-show" class="room-code hidden"></div>
+        <button id="btn-share-room" class="btn btn-secondary hidden" type="button">Share Room Link</button>
+      </div>
+      <div class="modal-actions" style="margin-top:10px">
+        <button id="online-cancel" class="btn btn-ghost" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="emote-bar" class="emote-bar hidden"></div>
+  <div id="emote-bubble" class="emote-bubble hidden"></div>
+
+  <div id="profile-modal" class="modal-backdrop hidden">
+    <div class="modal-card shop-card-wrap" role="dialog" aria-label="Profile">
+      <div class="shop-head"><h2>My Profile</h2><button class="icon-btn" type="button" data-close="profile-modal" aria-label="Close">✕</button></div>
+      <div class="shop-body">
+        <div class="profile-top"><div><div id="profile-nick" class="shop-name"></div><div id="profile-level" class="price-tag"></div></div></div>
+        <div class="xp-track"><div id="profile-xp-fill" class="xp-fill"></div></div>
+        <p id="profile-xp" class="earn-note"></p>
+        <p id="profile-stats" class="earn-note"></p>
+        <h3 class="coll-head">Pick a nickname</h3>
+        <div id="nick-picker" class="nick-picker"></div>
+        <h3 class="coll-head">Friends</h3>
+        <p class="earn-note">Your friend code: <strong id="profile-code"></strong> <button id="code-copy" class="btn-mini" type="button">Copy</button></p>
+        <div class="name-row"><input id="friend-input" class="name-input" type="text" maxlength="6" placeholder="FRIEND CODE" aria-label="Friend code" autocapitalize="characters" /><button id="friend-add" class="btn btn-secondary" type="button">Add</button></div>
+        <p id="friend-msg" class="earn-note"></p>
+        <ul id="friends-list" class="friends-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="spin-modal" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-label="Daily spin">
+      <h2>Daily Spin</h2>
+      <canvas id="spin-wheel" width="260" height="260" class="spin-wheel"></canvas>
+      <p id="spin-result" class="earn-note"></p>
+      <div class="modal-actions"><button id="spin-go" class="btn btn-accent" type="button">Spin!</button><button class="btn btn-ghost" type="button" data-close="spin-modal">Close</button></div>
+    </div>
+  </div>
+
+  <div id="pass-modal" class="modal-backdrop hidden">
+    <div class="modal-card shop-card-wrap" role="dialog" aria-label="Pool Pass">
+      <div class="shop-head"><h2>Pool Pass</h2><button class="icon-btn" type="button" data-close="pass-modal" aria-label="Close">✕</button></div>
+      <p id="pass-status" class="earn-note"></p>
+      <button id="pass-buy" class="btn btn-accent" type="button">Unlock Premium (cosmetics only)</button>
+      <div class="pass-head"><span></span><span>Free</span><span>Premium</span></div>
+      <div id="pass-body" class="shop-body"></div>
+    </div>
+  </div>
+
+  <div id="collection-modal" class="modal-backdrop hidden">
+    <div class="modal-card shop-card-wrap" role="dialog" aria-label="Collection">
+      <div class="shop-head"><h2>My Collection</h2><button class="icon-btn" type="button" data-close="collection-modal" aria-label="Close">✕</button></div>
+      <div id="collection-body" class="shop-body"></div>
+    </div>
+  </div>
+
+  <div id="board-modal" class="modal-backdrop hidden">
+    <div class="modal-card shop-card-wrap" role="dialog" aria-label="Leaderboard">
+      <div class="shop-head"><h2>Leaderboard</h2><button class="icon-btn" type="button" data-close="board-modal" aria-label="Close">✕</button></div>
+      <p class="earn-note">Online wins by nickname.</p>
+      <div class="shop-body"><table class="board"><thead><tr><th>#</th><th>Nickname</th><th>Level</th><th>Online wins</th></tr></thead><tbody id="board-body"></tbody></table></div>
     </div>
   </div>
 

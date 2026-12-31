@@ -1,0 +1,13 @@
+{
+  "adsEnabled": false,
+  "checkout": {
+    "coins_small": "",
+    "coins_medium": "",
+    "coins_large": "",
+    "bundle_roadhouse": "",
+    "bundle_star": "",
+    "bundle_family": "",
+    "remove_ads": "",
+    "pool_pass": ""
+  }
+}
