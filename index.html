@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Kids Rule Pool</title>
+  <meta name="description" content="Kids Rule Pool — Free, family-friendly 8-ball pool game by Grandpa. Play 2-player Parents vs Kids, vs Computer, or Trick Shots on phones, tablets, and computers." />
+  <meta name="theme-color" content="#123d25" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kids Rule Pool" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kids Rule Pool" />
+  <meta property="og:description" content="Free 8-ball pool game by Grandpa! Play Parents vs Kids, vs Computer, or Trick Shots right in your browser or install as an app." />
+  <meta property="og:url" content="https://dannyreese70.github.io/kids-rule-pool/" />
+  <meta property="og:image" content="https://dannyreese70.github.io/kids-rule-pool/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kids Rule Pool" />
+  <meta name="twitter:description" content="Free 8-ball pool game by Grandpa — play on phones, tablets, and computers!" />
+  <meta name="twitter:image" content="https://dannyreese70.github.io/kids-rule-pool/og-image.png" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="title-screen" class="title-screen">
+    <div class="title-card">
+      <div class="title-badge">8-BALL POOL</div>
+      <h1 class="game-logo">Kids Rule Pool</h1>
+      <p class="byline">by Grandpa</p>
+
+      <div class="mode-section">
+        <div class="section-label">2 Players (Same Device)</div>
+        <div class="name-row">
+          <input id="p1-input" class="name-input" type="text" maxlength="16" value="Parents" aria-label="Player 1 name" />
+          <span class="vs-pill">VS</span>
+          <input id="p2-input" class="name-input" type="text" maxlength="16" value="Kids" aria-label="Player 2 name" />
+        </div>
+        <button id="btn-play-2p" class="btn btn-primary" type="button">Play 2 Players</button>
+      </div>
+
+      <div class="mode-section">
+        <div class="section-label">Play vs Computer</div>
+        <div class="btn-row-3">
+          <button id="btn-play-ai-easy" class="btn btn-secondary" type="button">Easy</button>
+          <button id="btn-play-ai-med" class="btn btn-secondary" type="button">Medium</button>
+          <button id="btn-play-ai-hard" class="btn btn-secondary" type="button">Hard</button>
+        </div>
+      </div>
+
+      <div class="mode-section">
+        <button id="btn-play-tricks" class="btn btn-accent" type="button">Trick Shot Challenges</button>
+      </div>
+
+      <div class="utility-row">
+        <button id="btn-install-title" class="btn btn-ghost" type="button">Install App</button>
+        <button id="btn-share-title" class="btn btn-ghost" type="button">Share</button>
+        <a class="btn btn-ghost" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
+      </div>
+      <p class="oss-note">
+        Free &amp; Open Source (MIT) &middot;
+        <a href="https://github.com/dannyreese70/kids-rule-pool" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+        <a href="https://dannyreese70.com" target="_blank" rel="noopener">by DANNYREESE70</a>
+      </p>
+    </div>
+  </div>
+
+  <div id="game-screen" class="game-screen hidden">
+    <header class="hud-top">
+      <div class="hud-left">
+        <button id="btn-menu" class="icon-btn" type="button" title="Menu" aria-label="Menu">☰</button>
+        <div id="hud-title" class="hud-title" role="button" tabindex="0">Kids Rule Pool</div>
+        <div id="hud-cube" class="hud-cube" aria-hidden="true"></div>
+      </div>
+
+      <div id="hud-players" class="hud-players">
+        <div id="p1-card" class="player-card active">
+          <div class="avatar-wrap">
+            <svg class="timer-svg" viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="ring-bg" cx="22" cy="22" r="19" />
+              <circle id="p1-ring" class="ring-fg" cx="22" cy="22" r="19" />
+            </svg>
+            <div class="avatar-circle p1-av"><span id="p1-avatar-txt">P</span></div>
+          </div>
+          <div class="p-meta">
+            <div class="p-top">
+              <span id="p1-name" class="p-name">Parents</span>
+              <span id="p1-group" class="p-group">Open</span>
+            </div>
+            <div id="p1-balls" class="ball-tray"></div>
+          </div>
+        </div>
+
+        <div id="p2-card" class="player-card">
+          <div class="p-meta p-meta-right">
+            <div class="p-top">
+              <span id="p2-group" class="p-group">Open</span>
+              <span id="p2-name" class="p-name">Kids</span>
+            </div>
+            <div id="p2-balls" class="ball-tray ball-tray-right"></div>
+          </div>
+          <div class="avatar-wrap">
+            <svg class="timer-svg" viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="ring-bg" cx="22" cy="22" r="19" />
+              <circle id="p2-ring" class="ring-fg" cx="22" cy="22" r="19" />
+            </svg>
+            <div class="avatar-circle p2-av"><span id="p2-avatar-txt">K</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-mute" class="icon-btn" type="button" title="Sound" aria-label="Mute sound">🔊</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Restart" aria-label="Restart">↻</button>
+        <button id="btn-share-hud" class="icon-btn" type="button" title="Share" aria-label="Share">↗</button>
+        <button id="btn-install-hud" class="icon-btn" type="button" title="Install App" aria-label="Install App">⬇</button>
+      </div>
+    </header>
+
+    <div id="trick-bar" class="trick-bar hidden">
+      <div id="trick-chips" class="trick-chips"></div>
+      <div class="trick-info">
+        <span id="trick-desc" class="trick-desc"></span>
+        <span id="trick-tip" class="trick-tip"></span>
+        <button id="trick-retry-btn" class="btn-mini" type="button">Retry</button>
+      </div>
+    </div>
+
+    <main class="play-area">
+      <aside class="side-rail">
+        <div class="power-wrap">
+          <div id="power-pct" class="power-pct">PULL</div>
+          <div id="power-track" class="power-track" aria-label="Shot power slider">
+            <div id="power-fill" class="power-fill"></div>
+            <div id="power-handle" class="power-handle"></div>
+          </div>
+        </div>
+
+        <div class="side-tools">
+          <button id="spin-btn" class="spin-btn" type="button" title="Cue Ball Spin" aria-label="Cue Ball Spin">
+            <span class="spin-mini-ball"><span id="spin-mini-dot" class="spin-mini-dot"></span></span>
+            <span class="spin-lbl">Spin</span>
+          </button>
+          <div class="fine-aim">
+            <button id="aim-left" class="fine-btn" type="button" aria-label="Fine aim left">◀</button>
+            <button id="aim-right" class="fine-btn" type="button" aria-label="Fine aim right">▶</button>
+          </div>
+        </div>
+
+        <div id="shot-mode-wrap" class="shot-mode-wrap hidden">
+          <button class="shot-mode-btn active" data-mode="normal" type="button">Flat</button>
+          <button class="shot-mode-btn" data-mode="jump" type="button">Jump</button>
+          <button class="shot-mode-btn" data-mode="masse" type="button">Massé</button>
+        </div>
+      </aside>
+
+      <div id="table-stage" class="table-stage">
+        <canvas id="pool-canvas"></canvas>
+        <div id="bih-badge" class="bih-badge hidden">Ball in Hand — drag cue ball</div>
+        <div id="status-banner" class="status-banner"></div>
+      </div>
+    </main>
+
+    <div id="spin-popover" class="spin-popover hidden">
+      <div class="spin-pop-title">Cue Ball English</div>
+      <div id="spin-pad" class="spin-pad">
+        <div class="spin-cross-h"></div>
+        <div class="spin-cross-v"></div>
+        <div id="spin-dot" class="spin-dot"></div>
+      </div>
+      <div class="spin-pop-actions">
+        <button id="spin-reset" class="btn-mini" type="button">Center</button>
+        <button id="spin-close" class="btn-mini btn-mini-primary" type="button">Done</button>
+      </div>
+    </div>
+
+    <div id="win-overlay" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2 id="win-title">You Win!</h2>
+        <p id="win-sub"></p>
+        <div class="modal-actions">
+          <button id="win-next-btn" class="btn btn-accent hidden" type="button">Next Trick</button>
+          <button id="win-replay-btn" class="btn btn-primary" type="button">Play Again</button>
+          <button id="win-menu-btn" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="install-modal" class="modal-backdrop hidden">
+    <div class="modal-card install-card">
+      <h2>Install Kids Rule Pool</h2>
+      <p class="install-intro">Add Kids Rule Pool to your home screen to play full-screen and offline anytime:</p>
+      <ul class="install-list">
+        <li><strong>iPhone / iPad:</strong> Open in Safari, tap the <strong>Share</strong> button, then tap <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Android:</strong> Open in Chrome, tap the <strong>menu (⋮)</strong> button, then tap <strong>Install app</strong> (or <strong>Add to Home screen</strong>).</li>
+        <li><strong>PC / Mac:</strong> Click the <strong>Install</strong> icon on the right side of the browser address bar.</li>
+      </ul>
+      <div class="modal-actions">
+        <a class="btn btn-secondary" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
+        <button id="install-close" class="btn btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="toast-msg"></div>
+
+  <script src="./app.min.js" defer></script>
+</body>
+</html>
