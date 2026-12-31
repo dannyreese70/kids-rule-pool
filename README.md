@@ -3,6 +3,9 @@
 A free, family-friendly, open-source 8-ball pool game **by [DANNYREESE70](https://dannyreese70.com)** — built to play smoothly on phones, tablets, and computers, online or offline.
 
 **Play Live:** https://dannyreese70.github.io/kids-rule-pool/  
+**[Download for Android](https://github.com/dannyreese70/kids-rule-pool/releases/latest/download/KidsRulePool-2.0.6.apk)**  
+Open the downloaded APK on your Android device. If Android asks, allow installs from unknown sources for your browser.
+
 **Download ZIP:** https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip
 
 ## Features

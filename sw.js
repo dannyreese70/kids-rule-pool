@@ -1,4 +1,4 @@
-const CACHE_NAME = "kids-rule-pool-v12";
+const CACHE_NAME = "kids-rule-pool-v13";
 const ASSETS = [
   "./",
   "./index.html",
