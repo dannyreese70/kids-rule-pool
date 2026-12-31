@@ -1,10 +1,17 @@
 
-const CACHE_NAME = "kids-rule-pool-v3";
+const CACHE_NAME = "kids-rule-pool-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.min.js",
+  "./chunk-V7LCG5T3.js",
+  "./chunk-UVHZHAFE.js",
+  "./chunk-T7BRYOWO.js",
+  "./chunk-OOJM4CTU.js",
+  "./chunk-OA556FTG.js",
+  "./chunk-LETWQRHK.js",
+  "./chunk-BSHT3YXD.js",
   "./manifest.json",
   "./og-image.png",
   "./icon-192.png",

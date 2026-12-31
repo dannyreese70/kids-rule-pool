@@ -919,3 +919,15 @@ html, body {
 .vol-wrap { display: inline-flex; align-items: center; }
 #vol-slider { width: 72px; accent-color: #f0c14b; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.ach-list { display: grid; gap: 8px; }
+.ach-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(0,0,0,.18); }
+.ach-row small { display: block; opacity: .8; }
+.ach-row.got { outline: 1px solid #f0c14b; }
+.ach-toast, .levelup-banner { position: fixed; left: 50%; transform: translateX(-50%); z-index: 50; background: #1d3b2c; color: #fff8e8; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s; font-weight: 700; }
+.ach-toast { bottom: 18px; }
+.levelup-banner { top: 18%; font-size: 22px; background: #7a4b12; }
+.ach-toast.show, .levelup-banner.show { opacity: 1; }
+.haptics-row { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.invite-qr { display: block; margin: 10px auto 0; background: #fff; border-radius: 8px; }
+.invite-link { word-break: break-all; font-size: 13px; text-align: center; }

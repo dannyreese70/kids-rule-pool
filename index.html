@@ -72,6 +72,7 @@
           <button class="btn btn-ghost" type="button" data-open="pass-modal">Pool Pass</button>
           <button class="btn btn-ghost" type="button" data-open="collection-modal">Collection</button>
           <button class="btn btn-ghost" type="button" data-open="board-modal">Leaderboard</button>
+          <button id="btn-achievements" class="btn btn-ghost" type="button">Achievements</button>
         </div>
       </div>
 
@@ -274,6 +275,7 @@
       <div id="online-friend" class="online-pane">
         <p class="earn-note">Play with a friend on another phone. Make a room and share the code or link.</p>
         <button id="btn-create-room" class="btn btn-primary" type="button">Create Room</button>
+        <button id="btn-invite" class="btn btn-accent" type="button">Invite a Friend</button>
         <div class="name-row" style="margin-top:10px">
           <input id="room-input" class="name-input" type="text" maxlength="5" placeholder="ROOM CODE" aria-label="Room code" autocapitalize="characters" />
           <button id="btn-join-room" class="btn btn-secondary" type="button">Join</button>
@@ -295,6 +297,8 @@
         <p id="online-status" class="online-status">Connecting…</p>
         <div id="room-code-show" class="room-code hidden"></div>
         <button id="btn-share-room" class="btn btn-secondary hidden" type="button">Share Room Link</button>
+        <canvas id="invite-qr" class="invite-qr hidden" width="180" height="180" aria-label="Room QR code"></canvas>
+        <p id="invite-link" class="invite-link hidden"></p>
       </div>
       <div class="modal-actions" style="margin-top:10px">
         <button id="online-cancel" class="btn btn-ghost" type="button">Cancel</button>
@@ -360,6 +364,18 @@
 
   <div id="toast-msg" class="toast-msg"></div>
 
-  <script src="./app.min.js" defer></script>
+  <script type="module" src="./app.min.js"></script>
+
+  <div id="ach-modal" class="modal-backdrop hidden">
+    <div class="modal-card shop-card-wrap" role="dialog" aria-label="Achievements">
+      <div class="shop-head"><h2>Achievements</h2><button class="icon-btn" type="button" data-close="ach-modal" aria-label="Close">✕</button></div>
+      <div class="shop-body">
+        <p id="ach-count" class="earn-note"></p>
+        <label class="haptics-row"><input id="haptics-toggle" type="checkbox" checked /> Vibration on pots, breaks, and wins</label>
+        <div id="ach-list" class="ach-list"></div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

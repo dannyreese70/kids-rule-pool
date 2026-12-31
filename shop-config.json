@@ -1,13 +1,13 @@
 {
   "adsEnabled": false,
   "checkout": {
-    "coins_small": "",
-    "coins_medium": "",
-    "coins_large": "",
-    "bundle_roadhouse": "",
-    "bundle_star": "",
-    "bundle_family": "",
-    "remove_ads": "",
-    "pool_pass": ""
+    "coins_small": "https://square.link/u/etZteZs1",
+    "coins_medium": "https://square.link/u/cGtmgb8w",
+    "coins_large": "https://square.link/u/U5XmLQBr",
+    "bundle_roadhouse": "https://square.link/u/8nemAmvQ",
+    "bundle_star": "https://square.link/u/XWEt4Id7",
+    "bundle_family": "https://square.link/u/xZjooq2r",
+    "remove_ads": "https://square.link/u/XKd6Oxol",
+    "pool_pass": "https://square.link/u/G2EzzH2Z"
   }
 }
