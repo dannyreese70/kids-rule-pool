@@ -931,3 +931,6 @@ html, body {
 .haptics-row { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; }
 .invite-qr { display: block; margin: 10px auto 0; background: #fff; border-radius: 8px; }
 .invite-link { word-break: break-all; font-size: 13px; text-align: center; }
+
+.app-version { margin: 2px 0 6px; font-size: 11px; letter-spacing: 0.04em; opacity: 0.72; color: #f4e7c5; text-align: center; }
+.app-version-menu { margin-top: 8px; }

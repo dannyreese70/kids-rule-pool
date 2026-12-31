@@ -1,26 +1,20 @@
-
-const CACHE_NAME = "kids-rule-pool-v4";
+const CACHE_NAME = "kids-rule-pool-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.min.js",
-  "./chunk-V7LCG5T3.js",
-  "./chunk-UVHZHAFE.js",
-  "./chunk-T7BRYOWO.js",
-  "./chunk-OOJM4CTU.js",
-  "./chunk-OA556FTG.js",
-  "./chunk-LETWQRHK.js",
-  "./chunk-BSHT3YXD.js",
   "./manifest.json",
-  "./og-image.png",
+  "./shop-config.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./icon-maskable-192.png",
-  "./icon-maskable-512.png",
-  "./shop-config.json",
-  "./privacy.html",
-  "./terms.html",
+  "./chunk-HT5WUD3K.js",
+  "./chunk-JMSAIV3S.js",
+  "./chunk-LETWQRHK.js",
+  "./chunk-OA556FTG.js",
+  "./chunk-RA22GHVQ.js",
+  "./chunk-V7LCG5T3.js",
+  "./chunk-XG6VQJ6R.js",
   "./sounds/brk.m4a",
   "./sounds/brk.ogg",
   "./sounds/chalk.m4a",
@@ -55,8 +49,6 @@ const ASSETS = [
   "./sounds/roll.ogg",
   "./sounds/rumble.m4a",
   "./sounds/rumble.ogg",
-  "./thanks.html",
-  "./CREDITS.md",
 ];
 
 self.addEventListener("install", (event) => {
@@ -73,18 +65,37 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function isNetworkFirst(url) {
+  const path = url.pathname;
+  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith(".html") || path.endsWith(".js") || path.endsWith("sw.js");
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (isNetworkFirst(url) || event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return resp;
+      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
+      const fetched = fetch(event.request).then((resp) => {
         if (resp && resp.status === 200 && resp.type === "basic") {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return resp;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => cached);
+      return cached || fetched;
     })
   );
 });
