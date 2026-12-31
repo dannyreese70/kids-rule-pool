@@ -25,9 +25,9 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./style.css?v=2.0.5" />
+  <link rel="stylesheet" href="./style.css?v=2.0.6" />
 <!-- krp-build-check -->
-<meta name="krp-build" content="v2.0.5">
+<meta name="krp-build" content="v2.0.6">
 <script>
 (function () {
   var expected = document.querySelector('meta[name="krp-build"]').content;
@@ -42,7 +42,7 @@
       sessionStorage.setItem(key, JSON.stringify({version:expected,time:Date.now()}));
     } catch (_) { return; }
     var refresh = function (url) { return fetch(url,{cache:"reload"}).catch(function(){}); };
-    var tasks = [refresh(location.href),refresh("./app.min.js?v=2.0.5"),refresh("./style.css?v=2.0.5")];
+    var tasks = [refresh(location.href),refresh("./app.min.js?v=2.0.6"),refresh("./style.css?v=2.0.6")];
     if ("serviceWorker" in navigator) {
       tasks.push(navigator.serviceWorker.getRegistration().then(function(r){
         return r ? r.update() : null;
@@ -75,7 +75,7 @@
       <div class="title-badge">8-BALL POOL</div>
       <h1 class="game-logo">Kids Rule Pool</h1>
       <p class="byline">by Grandpa</p>
-      <p id="app-version-title" class="app-version">v2.0.5 · Dec 30, 2026</p>
+      <p id="app-version-title" class="app-version">v2.0.6 · Dec 30, 2026</p>
 
       <button id="btn-rejoin-room" class="btn btn-primary resume-game hidden" type="button">Back to my game</button>
       <button id="btn-resume-local" class="btn btn-primary resume-game hidden" type="button">Back to my game</button>
@@ -131,7 +131,7 @@
         <button id="btn-share-title" class="btn btn-ghost" type="button">Share</button>
         <a class="btn btn-ghost" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
       </div>
-      <p id="app-version-menu" class="app-version app-version-menu">v2.0.5 · Dec 30, 2026</p>
+      <p id="app-version-menu" class="app-version app-version-menu">v2.0.6 · Dec 30, 2026</p>
       <p class="oss-note"><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Purchase &amp; Refund Terms</a> &middot; 
         Free &amp; Open Source (MIT) &middot;
         <a href="https://github.com/dannyreese70/kids-rule-pool" target="_blank" rel="noopener">GitHub Repo</a> &middot;
@@ -440,7 +440,7 @@
     </div>
   </div>
 
-<script type="module" src="./app.min.js?v=2.0.5"></script>
+<script type="module" src="./app.min.js?v=2.0.6"></script>
 
   <div id="ach-modal" class="modal-backdrop hidden">
     <div class="modal-card shop-card-wrap" role="dialog" aria-label="Achievements">
