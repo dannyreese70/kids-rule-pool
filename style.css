@@ -951,3 +951,7 @@ html, body {
  #title-room-input { grid-column: 1 / -1; }
  .room-actions .btn { font-size: 12px; padding-left: 4px; padding-right: 4px; }
 }
+
+#btn-menu { width: auto; min-width: 100px; height: 36px; padding: 0 12px; background: #f0c249; color: #162719; font-size: 13px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+.match-menu-card #match-menu-choices, .match-menu-card #match-menu-confirm { display: flex; flex-direction: column; gap: 10px; }
+.resume-game { display: block; width: 100%; margin: 10px 0; padding: 14px; font-size: 18px; font-weight: 800; }

@@ -33,8 +33,10 @@
       <div class="title-badge">8-BALL POOL</div>
       <h1 class="game-logo">Kids Rule Pool</h1>
       <p class="byline">by Grandpa</p>
-      <p id="app-version-title" class="app-version">v2.0.1 · Dec 30, 2026</p>
+      <p id="app-version-title" class="app-version">v2.0.2 · Dec 30, 2026</p>
 
+      <button id="btn-rejoin-room" class="btn btn-primary resume-game hidden" type="button">Back to my game</button>
+      <button id="btn-resume-local" class="btn btn-primary resume-game hidden" type="button">Back to my game</button>
       <button id="profile-chip" class="profile-chip" type="button" data-open="profile-modal">Lv 1</button>
 
       <div class="mode-section">
@@ -49,7 +51,6 @@
           <button id="btn-join-title" class="btn btn-secondary" type="button">Join a Room</button>
           <button id="btn-invite-title" class="btn btn-accent" type="button">Invite a Friend</button>
         </div>
-        <button id="btn-rejoin-room" class="btn btn-primary hidden" type="button">Back to my room</button>
       </div>
 
       <div class="mode-section">
@@ -88,7 +89,7 @@
         <button id="btn-share-title" class="btn btn-ghost" type="button">Share</button>
         <a class="btn btn-ghost" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
       </div>
-      <p id="app-version-menu" class="app-version app-version-menu">v2.0.1 · Dec 30, 2026</p>
+      <p id="app-version-menu" class="app-version app-version-menu">v2.0.2 · Dec 30, 2026</p>
       <p class="oss-note"><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Purchase &amp; Refund Terms</a> &middot; 
         Free &amp; Open Source (MIT) &middot;
         <a href="https://github.com/dannyreese70/kids-rule-pool" target="_blank" rel="noopener">GitHub Repo</a> &middot;
@@ -100,7 +101,7 @@
   <div id="game-screen" class="game-screen hidden">
     <header class="hud-top">
       <div class="hud-left">
-        <button id="btn-menu" class="icon-btn" type="button" title="Menu" aria-label="Menu">☰</button>
+        <button id="btn-menu" class="icon-btn" type="button" title="Menu / Leave" aria-label="Menu / Leave">Menu / Leave</button>
         <div id="hud-title" class="hud-title" role="button" tabindex="0">Kids Rule Pool</div>
         <div id="hud-cube" class="hud-cube" aria-hidden="true"></div>
         <button id="room-hud" class="room-hud hidden" type="button" aria-label="Current room"></button>
@@ -380,7 +381,24 @@
 
   <div id="toast-msg" class="toast-msg"></div>
 
-  <script type="module" src="./app.min.js"></script>
+    <div id="match-menu-modal" class="modal-backdrop hidden">
+    <div class="modal-card match-menu-card" role="dialog" aria-label="Menu / Leave">
+      <div id="match-menu-choices">
+        <h2>Game Menu</h2>
+        <button id="match-keep" class="btn btn-primary" type="button">Back to menu (keep match)</button>
+        <button id="match-end" class="btn btn-secondary" type="button">End match</button>
+        <button id="match-cancel" class="btn btn-ghost" type="button">Cancel</button>
+      </div>
+      <div id="match-menu-confirm" class="hidden">
+        <h2>End this match?</h2>
+        <p>The match will end and cannot be resumed. In an online room, it ends for both players.</p>
+        <button id="match-end-confirm" class="btn btn-accent" type="button">Yes, end match</button>
+        <button id="match-end-cancel" class="btn btn-ghost" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script type="module" src="./app.min.js"></script>
 
   <div id="ach-modal" class="modal-backdrop hidden">
     <div class="modal-card shop-card-wrap" role="dialog" aria-label="Achievements">
