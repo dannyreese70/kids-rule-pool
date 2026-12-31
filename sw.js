@@ -1,20 +1,20 @@
-const CACHE_NAME = "kids-rule-pool-v9";
+const CACHE_NAME = "kids-rule-pool-v10";
 const ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.min.js",
+  "./style.css?v=2.0.4",
+  "./app.min.js?v=2.0.4",
   "./manifest.json",
   "./shop-config.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./chunk-F5EPVSMY.js",
-  "./chunk-HT5WUD3K.js",
-  "./chunk-LETWQRHK.js",
-  "./chunk-OA556FTG.js",
-  "./chunk-RA22GHVQ.js",
-  "./chunk-V7LCG5T3.js",
-  "./chunk-XG6VQJ6R.js",
+  "./chunk-F5EPVSMY.js?v=2.0.4",
+  "./chunk-HT5WUD3K.js?v=2.0.4",
+  "./chunk-LETWQRHK.js?v=2.0.4",
+  "./chunk-OA556FTG.js?v=2.0.4",
+  "./chunk-RA22GHVQ.js?v=2.0.4",
+  "./chunk-V7LCG5T3.js?v=2.0.4",
+  "./chunk-XG6VQJ6R.js?v=2.0.4",
   "./sounds/brk.m4a",
   "./sounds/brk.ogg",
   "./sounds/chalk.m4a",
@@ -85,7 +85,7 @@ self.addEventListener("activate", (event) => {
 
 function isNetworkFirst(url) {
   const path = url.pathname;
-  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith(".html") || path.endsWith(".js") || path.endsWith("sw.js");
+  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") || path.endsWith("sw.js");
 }
 
 self.addEventListener("fetch", (event) => {
@@ -100,7 +100,13 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return resp;
-      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
+      }).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === "navigate") return (await cache.match("./index.html")) || Response.error();
+        return Response.error();
+      })
     );
     return;
   }

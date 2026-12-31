@@ -25,7 +25,49 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=2.0.4" />
+<!-- krp-build-check -->
+<meta name="krp-build" content="v2.0.4">
+<script>
+(function () {
+  var expected = document.querySelector('meta[name="krp-build"]').content;
+  var recovering = false;
+  window.krpRecoverBuild = function () {
+    if (recovering || navigator.onLine === false) return;
+    recovering = true;
+    var key = "krp_build_recovery";
+    try {
+      var last = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (last && (last.version === expected || Date.now() - last.time < 15000)) return;
+      sessionStorage.setItem(key, JSON.stringify({version:expected,time:Date.now()}));
+    } catch (_) { return; }
+    var refresh = function (url) { return fetch(url,{cache:"reload"}).catch(function(){}); };
+    var tasks = [refresh(location.href),refresh("./app.min.js?v=2.0.4"),refresh("./style.css?v=2.0.4")];
+    if ("serviceWorker" in navigator) {
+      tasks.push(navigator.serviceWorker.getRegistration().then(function(r){
+        return r ? r.update() : null;
+      }).catch(function(){}));
+    }
+    Promise.race([
+      Promise.all(tasks),
+      new Promise(function(resolve){setTimeout(resolve,3000);})
+    ]).then(function(){location.reload();});
+  };
+  window.krpCheckBuild = function(actual) {
+    if (actual !== expected) { window.krpRecoverBuild(); return false; }
+    return true;
+  };
+  document.addEventListener("DOMContentLoaded",function(){
+    var link=document.querySelector('link[rel="stylesheet"]');
+    var entry=document.querySelector('script[type="module"][src]');
+    var css=link ? new URL(link.href).searchParams.get("v") : "";
+    var js=entry ? new URL(entry.src).searchParams.get("v") : "";
+    window.krpCheckBuild(window.krpMainBuild || "");
+    if ("v"+css !== expected || "v"+js !== expected) window.krpRecoverBuild();
+  });
+})();
+</script>
+<!-- /krp-build-check -->
 </head>
 <body>
   <div id="title-screen" class="title-screen">
@@ -33,7 +75,7 @@
       <div class="title-badge">8-BALL POOL</div>
       <h1 class="game-logo">Kids Rule Pool</h1>
       <p class="byline">by Grandpa</p>
-      <p id="app-version-title" class="app-version">v2.0.3 · Dec 30, 2026</p>
+      <p id="app-version-title" class="app-version">v2.0.4 · Dec 30, 2026</p>
 
       <button id="btn-rejoin-room" class="btn btn-primary resume-game hidden" type="button">Back to my game</button>
       <button id="btn-resume-local" class="btn btn-primary resume-game hidden" type="button">Back to my game</button>
@@ -89,7 +131,7 @@
         <button id="btn-share-title" class="btn btn-ghost" type="button">Share</button>
         <a class="btn btn-ghost" href="https://github.com/dannyreese70/kids-rule-pool/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a>
       </div>
-      <p id="app-version-menu" class="app-version app-version-menu">v2.0.3 · Dec 30, 2026</p>
+      <p id="app-version-menu" class="app-version app-version-menu">v2.0.4 · Dec 30, 2026</p>
       <p class="oss-note"><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Purchase &amp; Refund Terms</a> &middot; 
         Free &amp; Open Source (MIT) &middot;
         <a href="https://github.com/dannyreese70/kids-rule-pool" target="_blank" rel="noopener">GitHub Repo</a> &middot;
@@ -398,7 +440,7 @@
     </div>
   </div>
 
-<script type="module" src="./app.min.js"></script>
+<script type="module" src="./app.min.js?v=2.0.4"></script>
 
   <div id="ach-modal" class="modal-backdrop hidden">
     <div class="modal-card shop-card-wrap" role="dialog" aria-label="Achievements">
