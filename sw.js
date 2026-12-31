@@ -1,4 +1,4 @@
-const CACHE_NAME = "kids-rule-pool-v8";
+const CACHE_NAME = "kids-rule-pool-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,8 +8,8 @@ const ASSETS = [
   "./shop-config.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./chunk-F5EPVSMY.js",
   "./chunk-HT5WUD3K.js",
-  "./chunk-IVV7PKB5.js",
   "./chunk-LETWQRHK.js",
   "./chunk-OA556FTG.js",
   "./chunk-RA22GHVQ.js",
