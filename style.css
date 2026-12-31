@@ -934,3 +934,20 @@ html, body {
 
 .app-version { margin: 2px 0 6px; font-size: 11px; letter-spacing: 0.04em; opacity: 0.72; color: #f4e7c5; text-align: center; }
 .app-version-menu { margin-top: 8px; }
+
+.room-join-row { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.room-input { text-transform: uppercase; font-weight: 800; letter-spacing: 2px; text-align: center; min-width: 0; width: 100%; }
+#title-room-input { grid-row: auto; }
+.room-join-row .btn { padding-left: 5px; padding-right: 5px; font-size: 13px; }
+#btn-rejoin-room { margin-top: 8px; width: 100%; }
+#room-code-show.room-code { font-size: clamp(48px, 12vw, 72px); line-height: 1.15; letter-spacing: 10px; text-align: center; user-select: all; }
+.room-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+#online-modal .invite-qr { width: 130px; height: 130px; }
+.invite-link { overflow-wrap: anywhere; font-size: 12px; }
+#room-copy-fallback { width: 100%; margin-top: 8px; }
+.room-hud { border: 1px solid rgba(255,224,138,.45); background: rgba(0,0,0,.2); color: #ffe08a; border-radius: 8px; padding: 4px 8px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+@media (max-width: 420px) {
+ .room-join-row { grid-template-columns: 1fr 1fr; }
+ #title-room-input { grid-column: 1 / -1; }
+ .room-actions .btn { font-size: 12px; padding-left: 4px; padding-right: 4px; }
+}

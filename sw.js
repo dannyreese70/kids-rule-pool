@@ -1,4 +1,4 @@
-const CACHE_NAME = "kids-rule-pool-v6";
+const CACHE_NAME = "kids-rule-pool-v7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,9 +9,9 @@ const ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./chunk-HT5WUD3K.js",
-  "./chunk-JMSAIV3S.js",
   "./chunk-LETWQRHK.js",
   "./chunk-OA556FTG.js",
+  "./chunk-PJKHW5UX.js",
   "./chunk-RA22GHVQ.js",
   "./chunk-V7LCG5T3.js",
   "./chunk-XG6VQJ6R.js",
@@ -48,21 +48,39 @@ const ASSETS = [
   "./sounds/roll.m4a",
   "./sounds/roll.ogg",
   "./sounds/rumble.m4a",
-  "./sounds/rumble.ogg",
+  "./sounds/rumble.ogg"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 
+const readyClients = new Set();
+self.addEventListener("message", (event) => {
+  if (event.data === "krp-ready" && event.source) readyClients.add(event.source.id);
+});
+
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const upgraded = keys.some((k) => k !== CACHE_NAME);
+    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (upgraded) {
+      // Older pages may have used up their session-only reload. Refresh those
+      // windows after activation, preserving their invite query strings.
+      setTimeout(async () => {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        for (const w of windows) {
+          if (!readyClients.has(w.id)) {
+            try { await w.navigate(w.url); } catch (_) {}
+          }
+        }
+      }, 1500);
+    }
+  })());
 });
 
 function isNetworkFirst(url) {
@@ -76,7 +94,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (isNetworkFirst(url) || event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request).then((resp) => {
+      fetch(event.request, { cache: "no-cache" }).then((resp) => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
